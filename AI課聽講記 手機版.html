@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI課聽講記 - 手機版</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+            background: linear-gradient(180deg, #f5f0e8 0%, #ebe5dc 100%);
+            color: #333;
+            line-height: 1.8;
+            min-height: 100vh;
+            background-attachment: fixed;
+        }
+        
+        .container {
+            max-width: 680px;
+            margin: 0 auto;
+            padding: 12px;
+        }
+        
+        .card {
+            background: rgba(255, 255, 255, 0.96);
+            border-radius: 12px;
+            padding: 20px 16px;
+            margin: 12px 0;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+            border: 1px solid rgba(169, 136, 112, 0.2);
+        }
+        
+        .header {
+            text-align: center;
+            padding-bottom: 16px;
+            border-bottom: 2px solid #8b7355;
+            margin-bottom: 16px;
+        }
+        
+        .title {
+            font-size: 24px;
+            font-weight: 700;
+            color: #5d4037;
+            margin-bottom: 6px;
+            letter-spacing: 1px;
+        }
+        
+        .author {
+            font-size: 13px;
+            color: #8b7355;
+            font-style: italic;
+            margin-bottom: 8px;
+        }
+        
+        .tags {
+            display: flex;
+            justify-content: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+        
+        .tag {
+            display: inline-block;
+            font-size: 11px;
+            padding: 4px 8px;
+            border-radius: 999px;
+            background: #f0e0c7;
+            color: #8b5a2b;
+        }
+        
+        .section-title {
+            font-size: 17px;
+            font-weight: 700;
+            color: #5d4037;
+            padding-left: 10px;
+            border-left: 4px solid #c39a6b;
+            margin: 18px 0 12px 0;
+        }
+        
+        .classical {
+            font-family: "BiauKai", "PingFang TC", serif;
+            font-size: 16px;
+            letter-spacing: 1px;
+            background: #fdf9f3;
+            border-radius: 8px;
+            padding: 14px 12px;
+            line-height: 2;
+            border-left: 3px solid #d4a574;
+            color: #3d3d3d;
+        }
+        
+        .text {
+            font-size: 15px;
+            line-height: 1.8;
+            margin: 12px 0;
+            text-align: justify;
+            color: #3d3d3d;
+        }
+        
+        .figure {
+            margin: 16px 0;
+            text-align: center;
+        }
+        
+        .figure img {
+            max-width: 100%;
+            border-radius: 8px;
+            margin-bottom: 6px;
+        }
+        
+        .caption {
+            font-size: 12px;
+            color: #8b7355;
+            margin-top: 4px;
+        }
+        
+        .word-list {
+            background: #fdf9f3;
+            border-radius: 8px;
+            padding: 12px;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+        
+        .word-item {
+            margin-bottom: 6px;
+        }
+        
+        .qa-box {
+            background: #fff7f3;
+            border-radius: 8px;
+            padding: 12px 14px;
+            margin: 10px 0;
+            font-size: 14px;
+            line-height: 1.7;
+            border-left: 3px solid #d7a399;
+            color: #3d3d3d;
+        }
+        
+        .page-footer {
+            text-align: center;
+            font-size: 12px;
+            color: #8b7355;
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px solid #c9b0a3;
+        }
+        
+        .nav-buttons {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin: 16px 0;
+        }
+        
+        .btn {
+            padding: 10px 20px;
+            background: #8b7355;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 13px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        .btn:active {
+            background: #6b5546;
+        }
+        
+        .btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+        
+        .page-counter {
+            text-align: center;
+            font-size: 12px;
+            color: #8b7355;
+            margin: 8px 0;
+        }
+        
+        @media (max-width: 480px) {
+            .title { font-size: 20px; }
+            .text { font-size: 14px; }
+            .classical { font-size: 14px; }
+            .card { padding: 14px 12px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 首頁 -->
+        <div id="page1" class="page-content">
+            <div class="card">
+                <div class="header">
+                    <div class="title">AI課聽講記</div>
+                    <div class="author">作者：賴聲兆</div>
+                    <div class="tags">
+                        <span class="tag">文言文</span>
+                        <span class="tag">AI素養</span>
+                        <span class="tag">國中國文</span>
+                    </div>
+                </div>
+                
+                <div class="section-title">課文</div>
+                <div class="classical">
+                    〈AI課聽講記〉<br><br>
+                    昨者，公司延師講AI之術。以GPT、Gemini為器，先授文生文之用，復示文生圖之法，繼而以圖化影，乃至作歌成曲，眾皆驚歎。<br><br>
+                    公司同仁年齡參差，師乃自淺入深，循循善誘，使人人可解而敢試之。<br><br>
+                    其要尤在「提示詞」：言之詳則答愈精，問之明則理愈備。<br><br>
+                    余初試以簡語問之，所答多泛；及依師教，具述背景、明定格式與所求，則GPT所出頓異前者，條理井然，切中所需。<br><br>
+                    又知可先令GPT作提示詞，再投Gemini以生圖，則所成更近人意。<br><br>
+                    是課也，使余悟AI非徒玩具，實可為助；善用之，則省時省力，於文案整理、重點統攝、報告撰寫，皆有裨益。<br><br>
+                    余當續習其法，以資日後工作之用焉。
+                </div>
+                <div class="page-footer">第 1 頁</div>
+            </div>
+        </div>
+        
+        <!-- 第2頁 -->
+        <div id="page2" class="page-content" style="display:none;">
+            <div class="card">
+                <div class="section-title">課文大意</div>
+                
+                <div class="text">
+                    作者在公司參加一場介紹AI應用的課程，老師示範GPT、Gemini如何從「文生文」、「文生圖」，再到「圖轉影片」、作歌成曲，讓同事們大開眼界。
+                </div>
+                
+                <div class="text">
+                    因學員年齡與背景差異大，老師由淺入深、循循善誘，讓每個人都能理解並敢於實際操作，體會AI的多種用途。
+                </div>
+                
+                <div class="text">
+                    課程特別強調「提示詞」的重要：只用簡短語句時，AI回答較空泛；若清楚交代背景、格式與需求，回應就會條理井然、切中所需。
+                </div>
+                
+                <div class="figure">
+                    <img src="https://agi-prod-file-upload-public-main-use1.s3.amazonaws.com/279f4393-21f0-415a-b666-e883d936027f" alt="AI課堂">
+                    <div class="caption">圖1：古今交融的AI課堂情景</div>
+                </div>
+                
+                <div class="text">
+                    作者更學會先用GPT產生提示詞，再交由Gemini生圖，成果更接近心中理想，因而認知AI是能幫助工作、節省時間與心力的實用工具。
+                </div>
+                
+                <div class="page-footer">第 2 頁</div>
+            </div>
+        </div>
+        
+        <!-- 第3頁 -->
+        <div id="page3" class="page-content" style="display:none;">
+            <div class="card">
+                <div class="section-title">語詞理解</div>
+                <div class="word-list">
+                    <div class="word-item"><strong>延師</strong>：聘請老師。</div>
+                    <div class="word-item"><strong>為器</strong>：作為工具、手段。</div>
+                    <div class="word-item"><strong>復</strong>：又、再。</div>
+                    <div class="word-item"><strong>乃至</strong>：甚至到。</div>
+                    <div class="word-item"><strong>參差</strong>：不齊、差異很大。</div>
+                    <div class="word-item"><strong>循循善誘</strong>：循序漸進地引導教學。</div>
+                    <div class="word-item"><strong>尤在</strong>：尤其在於。</div>
+                    <div class="word-item"><strong>多泛</strong>：多半空泛、不夠具體。</div>
+                    <div class="word-item"><strong>頓異</strong>：立刻變得不同。</div>
+                    <div class="word-item"><strong>條理井然</strong>：內容清楚有條理。</div>
+                    <div class="word-item"><strong>切中所需</strong>：正好符合需要。</div>
+                    <div class="word-item"><strong>近人意</strong>：更符合人的期待。</div>
+                    <div class="word-item"><strong>徒</strong>：只是、僅僅。</div>
+                    <div class="word-item"><strong>有裨益</strong>：有幫助。</div>
+                    <div class="word-item"><strong>以資</strong>：用來作為、用以幫助。</div>
+                </div>
+                <div class="page-footer">第 3 頁</div>
+            </div>
+        </div>
+        
+        <!-- 第4頁 -->
+        <div id="page4" class="page-content" style="display:none;">
+            <div class="card">
+                <div class="section-title">結構與修辭</div>
+                
+                <div class="text">
+                    <strong>開頭</strong>：交代上課時間、地點及主題——公司延聘老師講授AI。
+                </div>
+                
+                <div class="text">
+                    <strong>本文</strong>：<br>
+                    • 說明課程內容——從文生文、文生圖，到圖轉影片、作歌成曲。<br>
+                    • 描寫教學方式——因材施教、循循善誘。<br>
+                    • 強調學習重點——提示詞的重要與實作成果的對照。
+                </div>
+                
+                <div class="text">
+                    <strong>結尾</strong>：抒發心得，指出AI能提升工作效率，並表明自己要持續學習的決心。
+                </div>
+                
+                <div class="section-title">修辭手法</div>
+                
+                <div class="text">
+                    <strong>對比</strong>：「簡語問」與「詳細背景」的提問方式對比，凸顯提示詞的重要性。<br><br>
+                    <strong>舉例</strong>：藉由文生文、文生圖、圖轉影片、作歌成曲等具體例子說明AI的多樣功能。<br><br>
+                    <strong>排比</strong>：「文案整理、重點統攝、報告撰寫」等工作的並列，加強AI應用的廣泛性。
+                </div>
+                
+                <div class="page-footer">第 4 頁</div>
+            </div>
+        </div>
+        
+        <!-- 第5頁 -->
+        <div id="page5" class="page-content" style="display:none;">
+            <div class="card">
+                <div class="section-title">閱讀思考</div>
+                
+                <div class="qa-box">
+                    <strong>1.</strong> 文中說「其要尤在『提示詞』」，作者為何這樣認為？試用自己的話說明。
+                </div>
+                
+                <div class="qa-box">
+                    <strong>2.</strong> 作者一開始「以簡語問之」，後來依老師指導調整提問方式，結果有何不同？這給你什麼啟發？
+                </div>
+                
+                <div class="qa-box">
+                    <strong>3.</strong> 你認為AI在課業或生活上，還可以有哪些具體的運用？至少舉出兩項，並說明理由。
+                </div>
+                
+                <div class="qa-box">
+                    <strong>4.</strong> 插圖中結合古裝書院與現代筆電、投影布幕的元素，這樣的畫面帶給你什麼感受？它和課文主題有何關聯？
+                </div>
+                
+                <div class="qa-box">
+                    <strong>5.</strong> 文章結尾作者說「余當續習其法，以資日後工作之用焉」，這反映了作者怎樣的學習態度？
+                </div>
+                
+                <div class="page-footer">第 5 頁</div>
+            </div>
+        </div>
+        
+        <!-- 第6頁 -->
+        <div id="page6" class="page-content" style="display:none;">
+            <div class="card">
+                <div class="section-title">習作練習</div>
+                
+                <div class="text">
+                    <strong style="font-size: 16px;">一、造句練習</strong><br>
+                    請用下列詞語各造一個與生活有關的句子：
+                </div>
+                
+                <div class="word-list">
+                    1. 延師<br>
+                    2. 循循善誘<br>
+                    3. 條理井然<br>
+                    4. 有裨益
+                </div>
+                
+                <div class="text" style="margin-top: 16px;">
+                    <strong style="font-size: 16px;">二、應用題</strong>
+                </div>
+                
+                <div class="qa-box">
+                    <strong>1.</strong> 仿照課文做法，設計一段給AI使用的提示詞，說明：背景情境、期待格式、特別要求。
+                </div>
+                
+                <div class="qa-box">
+                    <strong>2.</strong> 把這段提示詞輸入AI系統，觀察生成結果，寫下約一百字的使用心得。
+                </div>
+                
+                <div class="page-footer">第 6 頁</div>
+            </div>
+        </div>
+        
+        <!-- 導航 -->
+        <div style="text-align: center; padding: 20px 0; margin-bottom: 20px;">
+            <div class="page-counter">
+                <span id="pageNum">1</span> / 6
+            </div>
+            <div class="nav-buttons">
+                <button class="btn" onclick="prevPage()" id="prevBtn">← 上一頁</button>
+                <button class="btn" onclick="nextPage()" id="nextBtn">下一頁 →</button>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        let currentPage = 1;
+        const totalPages = 6;
+        
+        function showPage(pageNum) {
+            // 隱藏所有頁面
+            for (let i = 1; i <= totalPages; i++) {
+                document.getElementById('page' + i).style.display = 'none';
+            }
+            
+            // 顯示指定頁面
+            document.getElementById('page' + pageNum).style.display = 'block';
+            document.getElementById('pageNum').textContent = pageNum;
+            
+            // 更新按鈕狀態
+            document.getElementById('prevBtn').disabled = pageNum === 1;
+            document.getElementById('nextBtn').disabled = pageNum === totalPages;
+            
+            // 回到頂部
+            window.scrollTo(0, 0);
+            
+            currentPage = pageNum;
+        }
+        
+        function nextPage() {
+            if (currentPage < totalPages) {
+                showPage(currentPage + 1);
+            }
+        }
+        
+        function prevPage() {
+            if (currentPage > 1) {
+                showPage(currentPage - 1);
+            }
+        }
+        
+        // 鍵盤控制
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'ArrowRight') nextPage();
+            if (e.key === 'ArrowLeft') prevPage();
+        });
+        
+        // 初始化
+        showPage(1);
+    </script>
+</body>
+</html>
